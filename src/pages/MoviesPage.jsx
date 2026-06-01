@@ -50,6 +50,27 @@ function MoviesPage() {
         setMessage('Movie added successfully')
     }
 
+    const toggleWatched = (id) => {
+        const updatedMovies = movies.map((movie) => {
+            if (movie.id === id) {
+                return {
+                    ...movie,
+                    watched: !movie.watched
+                }
+            }
+
+            return movie
+        })
+
+        setMovies(updatedMovies)
+    }
+
+    const deleteMovie = (id) => {
+        const filteredMovies = movies.filter((movie) => movie.id !== id)
+
+        setMovies(filteredMovies)
+    }
+
     return (
         <div className="p-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-6">Movies</h1>
@@ -132,6 +153,22 @@ function MoviesPage() {
                         <p className="text-gray-700">
                             Status: {movie.watched ? 'Watched' : 'Not watched'}
                         </p>
+
+                        <div className="flex gap-3 mt-4">
+                            <button
+                                onClick={() => toggleWatched(movie.id)}
+                                className="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600"
+                            >
+                                Toggle Watched
+                            </button>
+
+                            <button
+                                onClick={() => deleteMovie(movie.id)}
+                                className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+                            >
+                                Delete
+                            </button>
+                        </div>
                     </div>
                 ))}
             </div>
